@@ -12,9 +12,9 @@ This release requires Java 17 for building and running and no longer supports Ex
 
 ## Security
 
-* Fixed [CVE-2026-137408](https://guide.sonatype.com/vulnerability/CVE-2026-137408?component-type=maven&component-name=org.eclipse.yasson%2Fyasson&utm_source=ossindex-client&utm_medium=integration&utm_content=1.8.1) (CPU exhaustion when parsing large numbers; CWE-400, severity 8.7) in dependency `org.eclipse.yasson:yasson:jar:3.0.5:runtime`.
-* #94: Fixed [CVE-2026-119078](https://guide.sonatype.com/vulnerability/CVE-2026-119078?component-type=maven&component-name=commons-codec%2Fcommons-codec&utm_source=ossindex-client&utm_medium=integration&utm_content=1.8.1) (incorrect Blake3 key derivation guidance; CWE-1068, CWE-684, severity 6.9) in dependency `commons-codec:commons-codec:jar:1.19.0:test`.
-* #92: Fixed [CVE-2026-116486](https://guide.sonatype.com/vulnerability/CVE-2026-116486?component-type=maven&component-name=org.objenesis%2Fobjenesis&utm_source=ossindex-client&utm_medium=integration&utm_content=1.8.1) (class loader type confusion; CWE-386, severity 2.0) in dependency `org.objenesis:objenesis:jar:3.3:test`.
+* Fixed CVE-2026-137408 (CPU exhaustion when parsing large numbers; CWE-400, severity 8.7) in dependency `org.eclipse.yasson:yasson:jar:3.0.5:runtime`.
+* #94: Fixed CVE-2026-119078 (incorrect Blake3 key derivation guidance; CWE-1068, CWE-684, severity 6.9) in dependency `commons-codec:commons-codec:jar:1.19.0:test`.
+* #92: Fixed CVE-2026-116486 (class loader type confusion; CWE-386, severity 2.0) in dependency `org.objenesis:objenesis:jar:3.3:test`.
 
 ## Dependency Updates
 
