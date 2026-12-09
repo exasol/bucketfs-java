@@ -1,5 +1,13 @@
 package com.exasol.bucketfs;
 
+import static com.exasol.bucketfs.BucketConstants.DEFAULT_BUCKETFS;
+
+import java.security.cert.X509Certificate;
+import java.util.UUID;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
 import com.exasol.bucketfs.jsonrpc.CommandFactory;
 import com.exasol.bucketfs.monitor.BucketFsMonitor;
 import com.exasol.bucketfs.monitor.TimestampRetriever;
@@ -8,13 +16,6 @@ import com.exasol.bucketfs.uploadnecessity.JsonRpcReadyWaitStrategy;
 import com.exasol.clusterlogs.LogPatternDetectorFactory;
 import com.exasol.config.BucketFsServiceConfiguration;
 import com.exasol.containers.ExasolContainer;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-
-import java.security.cert.X509Certificate;
-import java.util.UUID;
-
-import static com.exasol.bucketfs.BucketConstants.DEFAULT_BUCKETFS;
 
 /**
  * Factory for creating temporary buckets in Exasol's BucketFS.
@@ -32,13 +33,13 @@ public class TemporaryBucketFactory {
     private static final String DEFAULT_WRITE_PASSWORD = "WRITE";
     private static final String DEFAULT_READ_PASSWORD = "READ";
     public static final TimestampRetriever TIMESTAMP_RETRIEVER = new TimestampRetriever();
-    private final ExasolContainer<? extends ExasolContainer<?>> container;
+    private final ExasolContainer container;
     private final BucketFsMonitor monitor;
     private final BucketFsServiceConfiguration serviceConfiguration;
     private final BucketReadyWaitStrategy bucketReadyWaitStrategy;
     private final JsonRpcReadyWaitStrategy jsonRpcReayWaitStrategy;
 
-    public TemporaryBucketFactory(final ExasolContainer<? extends ExasolContainer<?>> container) {
+    public TemporaryBucketFactory(final ExasolContainer container) {
         this.container = container;
         this.serviceConfiguration = getBucketFsServiceConfiguration(container);
         this.monitor = getBucketFsMonitor(container);
@@ -46,12 +47,11 @@ public class TemporaryBucketFactory {
         this.jsonRpcReayWaitStrategy = new JsonRpcReadyWaitStrategy();
     }
 
-    private static BucketFsServiceConfiguration getBucketFsServiceConfiguration(
-            final ExasolContainer<? extends ExasolContainer<?>> container) {
+    private static BucketFsServiceConfiguration getBucketFsServiceConfiguration(final ExasolContainer container) {
         return container.getClusterConfiguration().getBucketFsServiceConfiguration(DEFAULT_BUCKETFS);
     }
 
-    private BucketFsMonitor getBucketFsMonitor(final ExasolContainer<? extends ExasolContainer<?>> container) {
+    private BucketFsMonitor getBucketFsMonitor(final ExasolContainer container) {
         final LogPatternDetectorFactory detectorFactory = new LogPatternDetectorFactory(container);
         final LogBasedBucketFsMonitor.FilterStrategy filterStrategy = LogBasedBucketFsMonitor.FilterStrategy.TIME_STAMP;
         return new LogBasedBucketFsMonitor(detectorFactory, filterStrategy);

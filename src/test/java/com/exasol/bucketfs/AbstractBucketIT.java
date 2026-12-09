@@ -29,8 +29,7 @@ public abstract class AbstractBucketIT {
      * ExasolContainer
      */
     @SuppressWarnings("resource") // Will be closed in stopExasolContainer()
-    protected static final ExasolContainer<? extends ExasolContainer<?>> EXASOL = new ExasolContainer<>()
-            .withReuse(true);
+    protected static final ExasolContainer EXASOL = new ExasolContainer().withReuse(true);
 
     @BeforeAll
     static void startExasolContainer() {
