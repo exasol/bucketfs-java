@@ -1,7 +1,5 @@
 package com.exasol.bucketfs.http;
 
-import static java.util.stream.Collectors.toList;
-
 import java.math.BigInteger;
 import java.security.*;
 import java.security.cert.*;
@@ -31,7 +29,7 @@ class FixedSANCertificate extends X509Certificate {
                 .map(Collection::stream).orElseGet(Stream::empty);
         final Stream<List<Object>> additionalAltNames = altNames.stream()
                 .map(altName -> List.of(altName.getType().getCode(), altName.getValue()));
-        return Stream.concat(existingAltNames, additionalAltNames).collect(toList());
+        return Stream.concat(existingAltNames, additionalAltNames).toList();
     }
 
     // Methods below just delegate
