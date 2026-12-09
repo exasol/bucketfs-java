@@ -27,6 +27,8 @@ public class BucketService {
     }
 
     /**
+     * Retrieve the bucket listing.
+     *
      * @return list of children of the current bucket
      * @throws BucketAccessException in case of failure
      */

@@ -26,6 +26,8 @@ public interface BucketFsMonitor {
      */
     public interface State {
         /**
+         * Check whether this state accepts another state.
+         *
          * @param other other state to be inspected
          * @return true if current {@link State} accepts {@link State} {@code other}.
          */
@@ -37,6 +39,8 @@ public interface BucketFsMonitor {
      */
     public interface StateRetriever {
         /**
+         * Get the current state.
+         *
          * @return state as currently observed by the monitor
          */
         State getState();

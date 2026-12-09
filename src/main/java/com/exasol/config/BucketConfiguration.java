@@ -76,6 +76,11 @@ public class BucketConfiguration {
      * Builder for {@link BucketConfiguration} instances.
      */
     public static class Builder {
+        /** Create a bucket configuration builder. */
+        public Builder() {
+            // Empty constructor required to add JavaDoc comment
+        }
+
         private String name = "default";
         private boolean publiclyReadable = false;
         private String readPassword = null;
