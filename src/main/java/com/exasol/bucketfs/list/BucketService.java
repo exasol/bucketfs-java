@@ -4,7 +4,6 @@ import static com.exasol.errorreporting.ExaError.messageBuilder;
 
 import java.net.URI;
 import java.util.List;
-import java.util.stream.Collectors;
 
 import com.exasol.bucketfs.BucketAccessException;
 
@@ -33,9 +32,9 @@ public class BucketService {
      * @throws BucketAccessException in case of failure
      */
     public List<String> retrieve() throws BucketAccessException {
-        final List<String> list = this.listingRetriever //
-                .retrieve(this.bucketServiceUri, "") //
-                .collect(Collectors.toList());
+        final List<String> list = this.listingRetriever
+                .retrieve(this.bucketServiceUri, "")
+                .toList();
         if (list.isEmpty()) {
             throw new BucketAccessException(messageBuilder("E-BFSJ-30") //
                     .message("Unable to list buckets of {{bucket}}: No such file or directory.", this.bucketServiceUri) //
