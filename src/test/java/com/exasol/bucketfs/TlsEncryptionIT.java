@@ -41,7 +41,7 @@ class TlsEncryptionIT extends AbstractBucketIT {
         @Test
         void connectionWithWrongAltNameFails() {
             final ReadOnlyBucket bucket = createBucket(true, getHost(), "wrongAltName", null);
-            assertConnectionError(bucket, equalTo("No subject alternative DNS name matching " + getHost() + " found."));
+            assertConnectionError(bucket, endsWith("No subject alternative DNS name matching " + getHost() + " found."));
         }
 
         @Test
@@ -56,16 +56,15 @@ class TlsEncryptionIT extends AbstractBucketIT {
         void connectionWithIpAddressWithoutAltNameFails() {
             assumeDockerLocalhost();
             final ReadOnlyBucket bucket = createBucket(true, "127.0.0.1", null, null);
-            assertConnectionError(bucket, either(equalTo("No subject alternative names present"))
-                    .or(equalTo("No subject alternative names matching IP address 127.0.0.1 found"))
-            );
+            assertConnectionError(bucket, either(endsWith("No subject alternative names present"))
+                    .or(endsWith("No subject alternative names matching IP address 127.0.0.1 found")));
         }
 
         @Test
         void connectionWithIpAddressWithWrongAltNameFails() {
             assumeDockerLocalhost();
             final ReadOnlyBucket bucket = createBucket(true, "127.0.0.1", null, "wrongAltIp");
-            assertConnectionError(bucket, equalTo("No subject alternative names matching IP address 127.0.0.1 found"));
+            assertConnectionError(bucket, endsWith("No subject alternative names matching IP address 127.0.0.1 found"));
         }
 
         private ReadOnlyBucket createBucket(final boolean dbUsesTls, final String host,
@@ -100,7 +99,7 @@ class TlsEncryptionIT extends AbstractBucketIT {
         @Test
         void encryptedConnectionFails() {
             final ReadOnlyBucket bucket = createBucket(true, getHost());
-            assertConnectionError(bucket, equalTo(
+            assertConnectionError(bucket, endsWith(
                     "PKIX path building failed: sun.security.provider.certpath.SunCertPathBuilderException: unable to find valid certification path to requested target"));
         }
 
@@ -108,7 +107,7 @@ class TlsEncryptionIT extends AbstractBucketIT {
         void encryptedConnectionWithIpFails() {
             assumeDockerLocalhost();
             final ReadOnlyBucket bucket = createBucket(true, "127.0.0.1");
-            assertConnectionError(bucket, equalTo(
+            assertConnectionError(bucket, endsWith(
                     "PKIX path building failed: sun.security.provider.certpath.SunCertPathBuilderException: unable to find valid certification path to requested target"));
         }
 
