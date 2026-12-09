@@ -153,6 +153,11 @@ public class SyncAwareBucket extends WriteEnabledBucket implements Bucket {
      * @param <T> type for self-pointer to inheritable builder
      */
     public static class Builder<T extends Builder<T>> extends WriteEnabledBucket.Builder<Builder<T>> {
+        /** Create a synchronization-aware bucket builder. */
+        public Builder() {
+            // Empty constructor required to add JavaDoc comment
+        }
+
         private BucketFsMonitor monitor;
         private StateRetriever stateRetriever;
 

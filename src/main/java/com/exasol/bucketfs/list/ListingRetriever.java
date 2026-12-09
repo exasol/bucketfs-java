@@ -23,6 +23,8 @@ public class ListingRetriever {
     public static final int LIST_TIMEOUT_SECONDS = 90;
 
     /**
+     * Build a URI for public read access.
+     *
      * @param protocol protocol
      * @param host     host name or IP address for the URI
      * @param port     port
@@ -34,6 +36,8 @@ public class ListingRetriever {
     }
 
     /**
+     * Remove a leading path separator if present.
+     *
      * @param path remove leading {@link BucketConstants#PATH_SEPARATOR} from this path
      * @return path with potential leading {@link BucketConstants#PATH_SEPARATOR} removed
      */

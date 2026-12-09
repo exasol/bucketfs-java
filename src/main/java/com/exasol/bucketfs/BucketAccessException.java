@@ -16,6 +16,8 @@ public class BucketAccessException extends Exception {
     private final int statusCode;
 
     /**
+     * Create an exception for an interrupted operation.
+     *
      * @param uri       URI of the request
      * @param operation operation initially requested {@link BucketOperation}
      * @return new instance of {@link BucketAccessException} indicating an interruption during download
@@ -26,8 +28,10 @@ public class BucketAccessException extends Exception {
     }
 
     /**
-     * @param uri        URI of the request
-     * @param operation  operation initially requested {@link BucketOperation}
+     * Create an exception for an I/O failure.
+     *
+     * @param uri       URI of the request
+     * @param operation operation initially requested {@link BucketOperation}
      * @param exception cause of the current exception
      * @return new instance of {@link BucketAccessException} indicating an IO failure during download
      */
@@ -87,6 +91,8 @@ public class BucketAccessException extends Exception {
     }
 
     /**
+     * Get the URI associated with the failure.
+     *
      * @return URI that was tried to access
      */
     public URI getUri() {
@@ -94,6 +100,8 @@ public class BucketAccessException extends Exception {
     }
 
     /**
+     * Get the HTTP status code associated with the failure.
+     *
      * @return HTTP status code
      */
     public int getStatusCode() {

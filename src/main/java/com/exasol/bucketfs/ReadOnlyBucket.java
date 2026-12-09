@@ -1,10 +1,10 @@
 package com.exasol.bucketfs;
 
+import static com.exasol.bucketfs.BucketConstants.PATH_SEPARATOR;
+
 import java.net.http.HttpClient;
 import java.nio.file.Path;
 import java.util.List;
-
-import static com.exasol.bucketfs.BucketConstants.PATH_SEPARATOR;
 
 /**
  * Interface for read-only bucket access.
@@ -21,27 +21,38 @@ public interface ReadOnlyBucket {
      * @see #getPathInUdf(String)
      */
     static final String PATH_IN_UDF_PREFIX = PATH_SEPARATOR + "buckets" + PATH_SEPARATOR;
+
     /**
+     * Get the name of the BucketFS filesystem.
+     *
      * @return name of the BucketFS filesystem this bucket belongs to
      */
     String getBucketFsName();
 
     /**
+     * Get the bucket name.
+     *
      * @return name of the bucket
      */
     String getBucketName();
 
     /**
+     * Get the access protocol.
+     *
      * @return protocol used to access the bucket
      */
     String getProtocol();
 
     /**
+     * Get the service host.
+     *
      * @return host the BucketFS service hosting this bucket runs on
      */
     String getHost();
 
     /**
+     * Get the service port.
+     *
      * @return port the BucketFS service hosting this bucket runs on
      */
     int getPort();
@@ -158,6 +169,7 @@ public interface ReadOnlyBucket {
      * <p>
      * This is necessary for better observability and testability.
      * </p>
+     * 
      * @return HTTP client the bucket uses.
      */
     HttpClient getHttpClient();

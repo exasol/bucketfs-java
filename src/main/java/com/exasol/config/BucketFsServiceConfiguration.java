@@ -73,6 +73,11 @@ public class BucketFsServiceConfiguration {
      * Builder for {@link BucketFsServiceConfiguration} instances.
      */
     public static class Builder {
+        /** Create a BucketFS service configuration builder. */
+        public Builder() {
+            // Empty constructor required to add JavaDoc comment
+        }
+
         private String name = "bfsdefault";
         private int httpPort = 0;
         private int httpsPort = 0;

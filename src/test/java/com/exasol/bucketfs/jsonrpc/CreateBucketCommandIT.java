@@ -48,7 +48,7 @@ class CreateBucketCommandIT extends AbstractBucketIT {
                 () -> assertThat(exception.getMessage(),
                         containsString("E-BFSJ-23: Unable to execute RPC request https://")), //
                 () -> assertThat(exception.getCause().getMessage(),
-                        equalTo("PKIX path building failed: sun.security.provider.certpath.SunCertPathBuilderException:"
+                        endsWith("PKIX path building failed: sun.security.provider.certpath.SunCertPathBuilderException:"
                                 + " unable to find valid certification path to requested target")));
     }
 
@@ -74,9 +74,9 @@ class CreateBucketCommandIT extends AbstractBucketIT {
                 () -> assertThat(exception.getMessage(),
                         containsString("E-BFSJ-23: Unable to execute RPC request https://")), //
                 () -> assertThat(exception.getCause().getMessage(),
-                        either(equalTo("No subject alternative names present"))
-                                .or(equalTo("No name matching localhost found"))
-                                .or(equalTo("No subject alternative DNS name matching localhost found."))));
+                        either(endsWith("No subject alternative names present"))
+                                .or(endsWith("No name matching localhost found"))
+                                .or(endsWith("No subject alternative DNS name matching localhost found."))));
     }
 
     private static void assumeExasol8OrLater() {

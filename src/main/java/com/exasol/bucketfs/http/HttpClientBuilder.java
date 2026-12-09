@@ -19,6 +19,11 @@ import com.exasol.bucketfs.jsonrpc.CommandFactory;
  * A builder for {@link HttpClient} that provides a convenient way for ignoring TLS errors.
  */
 public class HttpClientBuilder {
+    /** Create an HTTP client builder. */
+    public HttpClientBuilder() {
+        // Empty constructor required to add JavaDoc comment
+    }
+
     private static final Logger LOGGER = Logger.getLogger(HttpClientBuilder.class.getName());
 
     private boolean raiseTlsErrors = true;
@@ -62,7 +67,7 @@ public class HttpClientBuilder {
      * {@code localhost}.
      * <p>
      * This is useful when a self-signed certificate does not contain the required subject alternative name (SAN).
-     * 
+     *
      * @param hostName additional hostname to allow
      * @return this instance for method chaining
      */
@@ -75,7 +80,7 @@ public class HttpClientBuilder {
      * e.g. {@code 127.0.0.1}.
      * <p>
      * This is useful when a self-signed certificate does not contain the required subject alternative name (SAN).
-     * 
+     *
      * @param ipAddress additional IP address to allow
      * @return this instance for method chaining
      */

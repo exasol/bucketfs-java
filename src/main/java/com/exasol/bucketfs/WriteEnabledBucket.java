@@ -30,6 +30,8 @@ public class WriteEnabledBucket extends ReadEnabledBucket implements Unsynchroni
     private UploadNecessityCheckStrategy uploadNecessityCheckStrategy = new UploadAlwaysStrategy();
 
     /**
+     * Create a write-enabled bucket from a builder.
+     *
      * @param builder builder
      */
     protected WriteEnabledBucket(final Builder<? extends Builder<?>> builder) {
@@ -208,6 +210,11 @@ public class WriteEnabledBucket extends ReadEnabledBucket implements Unsynchroni
      * @param <T> type for self-pointer to inheritable builder
      */
     public static class Builder<T extends Builder<T>> extends ReadEnabledBucket.Builder<Builder<T>> {
+        /** Create a write-enabled bucket builder. */
+        public Builder() {
+            // Empty constructor required to add JavaDoc comment
+        }
+
         private String writePassword;
 
         @SuppressWarnings("unchecked")
